@@ -1,0 +1,1002 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math,microtype,needspace}
+\usepackage[hidelinks,unicode]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\KK}{\mathbb K}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Ac}{\mathcal A}
+\newcommand{\Jc}{\mathcal J}
+\newcommand{\Tc}{\mathcal T}
+\newcommand{\Pc}{\mathcal P}
+\newcommand{\Sc}{\mathcal S}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\tr}{\mathrm T}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ee}{\mathrm e}
+\hypersetup{pdftitle={Counting representable matroids},pdfauthor={Zirun Nie}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Counting representable matroids\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 18 December 2026
+\end{center}
+\noindent\textbf{Abstract.}
+There are $2^{n^3/4-\Theta(n^2\log n)}$ representable matroids on a
+labelled $n$-element set. The same estimate holds over the reals
+and over every algebraically closed field. This gives the leading term
+predicted by Nelson. We determine the logarithm of the count up to a
+factor $1+o(1)$ uniformly in the rank. The main step is to prescribe
+zeros among exponentially many maximal minors. At a common zero we
+can find many large independent families of differentials, but their
+spans may contain further differentials. We use $O(\log n)$ auxiliary
+columns to separate each chosen family from all the remaining tests.
+In fixed rank $s\ge 3$ a recursive construction gives the sharper
+estimate $(s-1)^2 n\log_2 n+O_s(n)$ for the logarithm over every
+infinite field.
+
+\section{How many choices of nonbases?}\label{sec:main}
+
+A rank-$r$ matrix with $n$ labelled columns defines a matroid on
+$[n]=\{1,\ldots,n\}$ by recording which $r$-sets of columns are
+bases. The remaining $r$-sets are its nonbases. Let $R_K(n,r)$ count the
+different records obtainable over a field $K$, and let $R(n,r)$ count
+their union over all fields. A record is counted once, however many
+fields realize it. Write $R_K(n)$ and $R(n)$ for the sums over the
+ranks. All logarithms are to base two unless indicated otherwise.
+
+Nelson \cite[Theorem 1.1]{nelson} proved that $R(n)\le 2^{n^3/4}$ for
+$n\ge 12$. In explaining the argument he predicted that the constant
+$1/4$ is sharp \cite{post}. The difficulty in reversing the estimate
+comes out particularly well in his more precise conjecture. Take $n$
+even and $r=n/2$. The usual parameter count, allowing for changes of row
+basis and column scalings, leaves $(r-1)^2$ parameters. Could one choose
+$(r-1)^2-1$ of the $\binom nr$ determinants and make precisely these
+determinants vanish? If nearly every such choice worked, the binary
+logarithm of the count would be at least
+\[
+ \log\binom{\binom nr}{(r-1)^2-1}
+   =\frac{n^3}{4}-\frac58 n^2\log n+O(n^2).
+\]
+Nelson's Conjecture 4.1 predicts asymptotic equivalence of the count
+itself with this binomial coefficient for even $n$, with two central
+ranks contributing for odd $n$.
+
+We obtain the leading term by prescribing vanishing on a carefully
+chosen list of minors. At the middle rank we will build a list of
+$2^{n-O(\log n)}$ tests, make $n^2/4-O(n\log n)$ of them vanish
+and keep the remaining tests nonzero. The other minors may vanish or remain nonzero. This freedom lets us impose the equations at
+a single matrix and use their first derivatives to distinguish the
+resulting matroids.
+
+A field is \emph{large} if each irreducible curve over it with a
+smooth rational point has infinitely many rational points
+\cite{pop}. Examples include $\R$, algebraically closed fields of
+every characteristic, $p$-adic fields and Laurent series fields.
+The proof over $\R$ needs only the implicit function theorem for the
+passage from the first derivatives to the equations.
+
+\begin{theorem}\label{th:total}
+There is an absolute constant $C$ such that, for every large field
+$K$ and every sufficiently large $n$,
+\begin{align*}
+ \frac{n^3}{4}-C n^2\log n
+ &\le \log R_K(n,\lfloor n/2\rfloor) \le \log R_K(n)\\
+ &\le \log R(n)
+ \le \frac{n^3}{4}-\frac38n^2\log n+O(n^2).
+\end{align*}
+The same bounds hold over finite fields of order at least
+$n^{5\lfloor n^2/4\rfloor}$.
+\end{theorem}
+
+The gap in the coefficient of $n^2\log n$ remains. We also leave open
+the typical number of nonbases and concentration on the central rank
+or ranks in \cite[Conjecture 4.1]{nelson}.
+
+To state the result at a specified rank put
+\begin{equation}\label{eq:defs}
+ s=\min(r,n-r),\qquad N=\binom ns,\qquad
+ D=(s-1)(n-s),\qquad L=\log(N/n).
+\end{equation}
+Duality allows us to work at rank $s$. Indeed, the coordinate
+projection of a row space onto a basis of columns is bijective
+exactly when its orthogonal complement projects bijectively onto
+the complementary coordinates. This follows at once by writing
+the two generator matrices in the forms $[I\ B]$ and $[-B^\tr\ I]$.
+
+\begin{theorem}\label{th:rank}
+Uniformly for $2\le s\le n/2$, and for $K$ large or finite of order
+at least $n^{5s(n-s)}$,
+\begin{equation}\label{eq:uniform}
+ DL\left(1-O\left(\frac{\log\log n}{\log n}\right)\right)
+ \le \log R_K(n,r)\le \log R(n,r)\le DL+O(D).
+\end{equation}
+For $s\ge C_0\log n$ the lower bound can be taken to be
+\begin{equation}\label{eq:dense}
+ DL-O\big(ns\log n\log(n/s)\big).
+\end{equation}
+The constants are absolute.
+\end{theorem}
+
+For small ranks the following bound is useful even for fields such as
+$\Q$. A matroid is simple if it has no loops and no parallel pairs.
+In a representation this means that the columns define distinct
+projective points.
+
+\begin{theorem}\label{th:small}
+For $3\le s\le n/2$, put $k=(s-1)^2$. Over every infinite field $K$,
+and over finite fields of order at least $n^{3s^2}$,
+\[
+ \log R_K(n,s)\ \ge\ k n\big(\log n-4\log(4k)\big).
+\]
+The lower bound holds for simple matroids alone. In particular, for
+each fixed $s\ge 3$ and $K$ as above,
+\[
+ \log R_K(n,s)=(s-1)^2 n\log n+O_s(n).
+\]
+\end{theorem}
+
+Alon's lower bound \cite[pp.~66--67, (3.1)]{alon} for rational
+matroids already gives the leading constant $(s-1)^2$ for fixed
+$s$, with a loss of order $n\log\log n$. He starts with about
+$n/\log n$ points in general position and uses intersections of
+hyperplanes through them to specify the other points. We allow the
+starting points to carry arbitrary smaller simple matroids. An
+intersection uses just one point from each of several disjoint
+blocks. Thus each block may be used again for the same construction.
+This removes the $\log\log n$ loss and makes the argument uniform
+far enough to meet \eqref{eq:dense}.
+
+\subsection*{The obstruction in six vectors}
+Here is the small dependence that motivates the main construction.
+Take four distinct scalars $t_1,\ldots,t_4$. For $i<j$ write
+\[
+ P_{ij}(X)=(X-t_i)(X-t_j),\qquad
+ x_{ij}=e_*-\frac{e_i-e_j}{t_i-t_j}.
+\]
+Think of $g_{ij}=P_{ij}x_{ij}^{\tr}$ as a row of five polynomials,
+or as a $3$ by $5$ matrix of their coefficients. We will meet just
+such matrices as projections of normalized differentials of minors.
+
+Any five of the six matrices are independent. For example, omit
+$g_{34}$ and keep $g_{12}$ and the four ways to exchange one of
+$1,2$ for one of $3,4$. In column $3$, evaluation at $t_1$ kills
+everything except $g_{23}$. The four choices of column and
+evaluation isolate all four exchanges. The remaining $g_{12}$ is
+nonzero. Yet for $w_i=1/\prod_{j\ne i}(t_i-t_j)$ we have
+\begin{equation}\label{eq:six}
+ \sum_{i<j} w_i w_j(t_i-t_j)^2 g_{ij}=0 .
+\end{equation}
+Indeed, column $i$ of the sum is
+$-w_i(X-t_i)\sum_j w_j(t_i-t_j)(X-t_j)$.
+The inner sum is the cubic coefficient in the interpolation at the
+four knots of a polynomial in $t_j$ of degree at most two.
+The last column also vanishes since it is the negative of the
+$t_i$-weighted sum of the first four.
+
+Thus a direction annihilating any five also annihilates the sixth.
+Independence solves only half of the linear problem. We need to
+exclude the remaining vectors from the span, and to do this for
+many independent families at once. We will give each possible
+choice several completions. The completions agree in the coordinates
+that detected the exchanges. In a second set of coordinates they
+encode distinct vectors. The key estimate will depend on the dimension
+of the span of the active $x$'s in a relation, even when the relation
+has many more terms than this dimension.
+
+\section{The upper bound over all fields}\label{sec:upper}
+
+We first record the upper bound with the normalization needed for small
+ranks. We use the support-product argument of Nelson
+\cite[Theorem 2.1]{nelson}, extending the zero-pattern method of
+Rónyai, Babai and Ganapathy \cite{rbg}. Normalizing each column
+separately saves a factor in the leading constant at fixed rank.
+
+\begin{proposition}\label{prop:upper}
+For $2\le s\le n/2$ we have $\log R(n,s)\le DL+O(D)$.
+\end{proposition}
+\begin{proof}
+Choose $s$ basis columns, in increasing order of their labels, and
+take them to the identity. For each remaining nonzero column choose
+a coordinate and scale it to one. Give zero columns their own symbol.
+This uses at most $N(s+1)^{n-s}$ charts. In each, the maximal minors
+are $N$ integral polynomials $f_i$ in at most $D$ variables, of degree
+at most $s$ and coefficient $\ell^1$-norm at most $s!$.
+
+Fix a chart and let $\Sc$ consist of all supports
+$\{i:f_i(x)\ne 0\}$ realized in any field. Put $H=\abs{\Sc}$ and
+$p_S=\prod_{i\in S} f_i$ for $S\in\Sc$. The $2^H$ subset sums of
+the $p_S$ are distinct in the integral polynomial ring. Indeed,
+if two were equal, cancel the common terms and choose a support $S$
+of smallest cardinality among the remaining terms. Evaluate in a
+field and at a point realizing $S$. The term $p_S$ survives and
+every other term has a vanishing factor. This is a contradiction
+even in characteristic two.
+
+Each sum has at most $T=\binom{D+sN}{D}$ available monomials.
+Its coefficients have absolute value at most $H(s!)^N$. Therefore,
+using $H\le 2^N$,
+\[
+ 2^H\le \big(1+2H(s!)^N\big)^T,\qquad
+ H\le T\big(2+N+N\log(s!)\big).
+\]
+The logarithms of the chart count and of the factor multiplying $T$
+are $O(D)$, since $\log N\le n$ and $\log(s+1)=O(s-1)$.
+Finally $D\ge sn/4$ and $N\ge n$ give
+\[
+ \log T\le D\log\big(\ee(1+sN/D)\big)\le DL+O(D).
+ \qedhere
+\]
+\end{proof}
+
+At central ranks this recovers the upper estimate observed after
+\cite[Theorem 3.1]{nelson}. At fixed rank the change from $s(n-s)$
+to $(s-1)(n-s)$ variables brings the upper bound down to
+$(s-1)^2 n\log n+O_s(n)$.
+
+\section{From linear conditions to minors}\label{sec:lift}
+
+Let $f_1,\ldots,f_M$ be polynomials on an affine space $V$ over $K$
+vanishing at a common point $P$. A set $J$ of indices will be called
+\emph{isolated at $P$} if the differentials $\dd f_j(P)$ for $j\in J$
+are independent and
+\begin{equation}\label{eq:isol}
+ \dd f_i(P)\notin\spn\{\dd f_j(P):j\in J\}\qquad(i\notin J).
+\end{equation}
+The term refers to the list of polynomials. There may be many solutions
+of the chosen equations.
+
+\begin{lemma}\label{lem:lift}
+Suppose $J$ is isolated at $P$, $d=\abs J<M$, and the degrees are at
+most $s$. If $K$ is large, there exists $Y\in V(K)$ such that
+\[
+                    f_i(Y)=0\quad\Longleftrightarrow\quad i\in J.
+\]
+The conclusion holds over $\F_q$ as well if, with $\Delta=s^d$,
+\begin{equation}\label{eq:q}
+ q>\max\{M,4\Delta^4,2(1+sM)\Delta\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The linear map $v\mapsto(\dd f_j(P)v)_{j\in J}$ is onto. Its kernel
+$U$ is annihilated precisely by the span in \eqref{eq:isol}. Thus the
+other differentials cut proper hyperplanes in $U$. Choose $v\in U$
+on none of them. This is possible over an infinite field, and over
+$\F_q$ the union occupies at most $(M-d)/q$ of $U$.
+
+Choose vectors $v_1,\ldots,v_d$ mapping to the coordinate vectors,
+and restrict the equations $f_j=0$, $j\in J$, to
+\[
+             P+t v+\sum_{a=1}^d y_a v_a .
+\]
+The Jacobian in $y$ at zero is the identity. Over $\R$ one can
+solve for $y(t)$ near zero with $y'(0)=0$. Every remaining polynomial
+has a simple zero on the resulting arc, so small nonzero $t$ work.
+
+Over an arbitrary field the Jacobian criterion gives a smooth point
+of dimension one at the origin. Take the reduced irreducible
+component through that point. Its tangent is the $t$-axis, so none
+of the remaining polynomials vanishes identically on this curve.
+Each cuts out only finitely many points. This proves the assertion
+for large fields.
+
+For the finite field assertion work first over $\overline{\F}_q$.
+There is a unique irreducible component through the smooth point.
+Frobenius fixes it, so its projective closure $C$ is defined over
+$\F_q$ and geometrically integral. By Bézout its degree $\delta$
+is at most $\Delta$ \cite[Theorem 1.1]{br}. On its smooth projective
+normalization the genus satisfies $2g\le(\delta-1)(\delta-2)$
+\cite[Lemma 8.4]{gl}. The Hasse--Weil bound gives at least
+$q+1-\Delta^2\sqrt q$ rational points there. The hyperplane at
+infinity and the homogenizations of the other polynomials exclude
+at most $(1+sM)\delta$ points on the normalization, since a nonzero
+section pulled back from degree $e$ cuts a divisor of degree
+$e\delta$. Under \eqref{eq:q} at least one rational point remains.
+Its image gives the required simultaneous specialization.
+\end{proof}
+
+We will apply the lemma in the space of \emph{all} $s$ by $n$
+matrices. A selected minor will be a nonbasis, and an unselected
+minor on our list will certify full rank. Two different choices of
+$J$ will then give different matroids even if we never determine
+what happens to the minors off the list.
+
+\section{Separating a family in two projections}\label{sec:sep}
+
+For this section a \emph{core} is an index $A$ in a finite set
+$\Ac$. Each core has $Q$ labels. For example, one can think of
+each edge $ij$ in \eqref{eq:six} as a core. The vectors to be
+separated are denoted by $w_{A,\lambda}$, $1\le\lambda\le Q$.
+For a list of vectors we use the word isolated as in
+\eqref{eq:isol}, replacing differentials by the vectors themselves.
+
+\begin{proposition}\label{prop:tag}
+Let $w_{A,\lambda}$ belong to a vector space over $K$. Suppose
+there are two linear maps with values on these vectors given by
+\begin{equation}\label{eq:two}
+ w_{A,\lambda}\longmapsto g_A,\qquad
+ w_{A,\lambda}\longmapsto z_{A,\lambda}x_A^\tr .
+\end{equation}
+Here $x_A\in K^p$ is obtained by a fixed linear map from $g_A$,
+the $x_A$ have distinct nonempty supports, and for each $A$ the
+$Q$ vectors $z_{A,\lambda}\in K^b$ are distinct. If
+$g_{A_1},\ldots,g_{A_d}$ are independent and
+\[
+          Q\ \ge\ 2B^2+B,\qquad B=d(p+1),
+\]
+then at least $Q^d/2$ label assignments give isolated families
+$\{w_{A_i,\lambda_i}:1\le i\le d\}$ in the full list.
+\end{proposition}
+
+The important feature is the polynomial dependence on $d,p$.
+The list of cores can be exponentially long. No common choice of
+encoding $z_{A,\lambda}$ for different cores is required.
+
+\begin{proof}
+Choose $\lambda_1,\ldots,\lambda_d$ independently and uniformly.
+The first projection gives independence. It also rules out any other
+label of a chosen core. Indeed, the only possible coefficients in
+its expansion would select just the vector for that same core, and
+the second projection would distinguish the two labels.
+
+Consider a new core $A$. We may discard it unless
+\[
+        g_A=\sum_{i=1}^d c_i g_{A_i},
+        \qquad\text{so that}\qquad x_A=\sum_{i=1}^d c_i x_{A_i}.
+\]
+The coefficients are unique and independent of the labels. Put
+$U_A=\spn\{x_{A_i}:c_i\ne0\}$ and $t=\dim U_A$. Then $t\ge 2$,
+since nonzero proportional vectors have the same support.
+We count the possible $A$ at each $t$ and then estimate the
+probability for a single one.
+
+\smallskip
+\noindent\emph{How many supports can occur?}
+The space $U_A$ can be specified by $t$ of the $d$ vectors.
+In a fixed $t$-space $U\subset K^p$ there are at most $(p+1)^t$
+supports. To see this, take $x\in U$ and restrict the coordinate
+forms to $U$. Among the forms vanishing at $x$ choose a basis for
+their span. Record the indices of these forms and pad the list to
+length $t$ with a blank symbol. From the list one recovers all the
+vanishing coordinates, since they are exactly the forms in the
+recorded span. It follows that there are at most
+$\binom dt(p+1)^t\le B^t$ competing cores at dimension $t$.
+
+\smallskip
+\noindent\emph{How many assignments can fail?}
+Fix such an $A$ and one of its labels $\lambda$. For membership
+in the proposed span we must have
+\begin{equation}\label{eq:decode}
+ z_{A,\lambda}x_A^\tr=
+     \sum_{i=1}^d c_i z_{A_i,\lambda_i} x_{A_i}^\tr .
+\end{equation}
+Choose $t$ active indices whose $x_{A_i}$ form a basis of $U_A$.
+Expose all other labels. In each row of \eqref{eq:decode} we have
+a prescribed linear combination of these basis vectors. The
+coefficients are determined. Since the $c_i$ at these indices
+are nonzero, this determines all $t$ remaining $z$'s, hence at
+most one choice of the remaining labels. Allowing $Q$ choices
+for the competitor gives probability at most $Q^{1-t}$.
+
+Summing over dimensions, the chance of any failure is at most
+\[
+         \sum_{t=2}^d B^t Q^{1-t}
+              \le \frac{B^2}{Q-B}\le\frac12 .
+\]
+For $d=1$ there are no competitors to count.
+\end{proof}
+
+The first projection need only exhibit many independent sets. The
+following averaging argument will find these without estimating the
+rank of an arbitrary subfamily.
+
+\begin{lemma}\label{lem:reg}
+Let $\abs{\Ac}=M_0$. Suppose each $I\in\Ac$ has a neighbourhood
+$B_I\subseteq\Ac$ of size $d\ge 1$, with $A\in B_I$ exactly when
+$I\in B_A$. If the $g_A$ for $A\in B_I$ are independent for each
+$I$, there are at least $(M_0/d)^d$ unordered independent
+$d$-sets of cores.
+\end{lemma}
+\begin{proof}
+A $u$-dimensional space contains at most $u$ members of each
+neighbourhood. Counting incidences with all $M_0$ neighbourhoods
+and dividing by $d$ shows that it contains at most $uM_0/d$
+members of the list. Thus after $u<d$ independent choices there
+are at least $M_0(1-u/d)$ extensions. Multiplying these bounds
+and dividing by $d!$ gives the result.
+\end{proof}
+
+\section{A matrix with many vanishing minors}\label{sec:construct}
+
+Take positive integers $a<m$ and $b$. We will use
+\[
+             s=a+b+1,\qquad n=m+2b+1,\qquad
+             d=1+a(m-a).
+\]
+The cores are all $a$-subsets of $[m]$. Our list will contain $Q$
+minors for each core. The point of the construction is that all
+these minors vanish at the same matrix of rank $s$, and that the
+two projections in Proposition~\ref{prop:tag} are obtained just by
+retaining entries of the cofactor matrices.
+
+\subsection{Balancing sums}
+
+Choose distinct $t_1,\ldots,t_m\in K$ and distinct
+$u_1,\ldots,u_{2b}\in K$. Distinctness is required only within
+each list. We need a scalar $c$ and, for each $A\in\binom{[m]}a$,
+$Q$ distinct $b$-sets $T(A,\lambda)\subseteq[2b]$ such that
+\begin{equation}\label{eq:balance}
+             \sum_{i\in A} t_i+\sum_{j\in T(A,\lambda)}u_j=c .
+\end{equation}
+The same $c$ must work for all $A$ and all $\lambda$.
+
+\begin{lemma}\label{lem:knots}
+Let $h\ge1$, $\ell\ge4\lceil\log m\rceil$, $b=\ell+2h$ and
+$Q=2^h$. Then \eqref{eq:balance} is possible over every infinite
+field and every finite field of order greater than $m^2+16b+4$.
+\end{lemma}
+
+\begin{proof}
+The first $2\ell$ auxiliary knots are arranged in pairs $(w,w-v)$,
+where each difference $v$ is nonzero. Taking all first entries
+gives a fixed sum. We choose the $t_i$ and differences so that
+any sum of $a$ ordinary knots can be subtracted from this fixed sum
+by switching to the second entry in some pairs.
+
+In characteristic zero or characteristic $p>m$ take $t_i=i-1$.
+An ordinary sum has an integer representative between $0$ and
+$m^2-1$ obtained by adding these integers before passage to the
+field. Use as differences the powers of two needed for the binary
+expansion. They are all nonzero in $K$.
+
+If $p\le m$, take $e=\lceil\log_p m\rceil$ elements independent
+over $\F_p$ and take $m$ distinct vectors in their span as ordinary
+knots. This is possible since $p^e\le pm\le m^2$. In each basis
+direction use the powers $2^j$ times the basis element for
+$0\le j<\lceil\log p\rceil$. The residue in that coordinate has
+a binary expansion using these powers, including when $p=2$.
+The number of pairs needed is at most
+\[
+ e\lceil\log p\rceil\le 4\log m .
+\]
+In either case pad the list with unused pairs with nonzero
+differences. Choose each offset $w$ in turn to avoid collisions
+with previous entries, and fix one correction for each core.
+
+The last $4h$ knots are arranged in $h$ quadruples. In each,
+choose two disjoint pairs with equal sum, for instance a translate
+of $(0,1)$ and $(\alpha,1-\alpha)$, avoiding
+$\alpha=0,1$ and $2\alpha=1$. At each step fewer than $8b+1$
+translations are excluded by earlier knots. Each bit now selects
+one of the two pairs. Including their common sums in the fixed
+sum gives $c$. We have selected exactly $\ell+2h=b$ indices, and
+different bit strings give different sets.
+\end{proof}
+
+\subsection{The cofactor coordinates}
+
+For a list $v=(v_1,\ldots,v_j)$ write
+$V_e(v)=(v_i^k)_{0\le k<e,\ 1\le i\le j}$ and
+$v^{[e]}=(v_1^e,\ldots,v_j^e)$. Let $\epsilon_e$ denote the
+last unit column of length $e$. Consider
+\begin{equation}\label{eq:matrix}
+ P=\begin{pmatrix}
+       V_a(t)&0&\epsilon_a\\
+       0&V_b(u)&\epsilon_b\\
+       t^{[a]}&u^{[b]}&c
+     \end{pmatrix}.
+\end{equation}
+We call the first $m$ columns ordinary, the next $2b$ auxiliary,
+and denote the last column by $*$. The first two blocks of rows
+are independent. The last row increases the rank because a monic
+polynomial of degree $a$ cannot vanish at $m>a$ distinct knots.
+For each $A,\lambda$, take the determinant on the ordinary columns
+$A$, the auxiliary columns $T=T(A,\lambda)$, and $*$, in this order
+with increasing indices in each block. Call this polynomial
+$f_{A,\lambda}$. In differentiating it we vary every matrix entry,
+including entries displayed as zeros in \eqref{eq:matrix}.
+
+Write
+\[
+ P_A(X)=\prod_{i\in A}(X-t_i)
+        =X^a+\sum_{k=0}^{a-1} p_{A,k} X^k
+\]
+and define $P_T$ with $u_j$ and $b$ in place of $t_i$ and $a$.
+Write $p_A,p_T$ for the columns of coefficients below the leading
+term. Define $v_A\in K^m$ by
+\[
+       (v_A)_i=
+       \begin{cases}
+       1/P_A'(t_i)&i\in A,\\
+       0&i\notin A,
+       \end{cases}
+       \qquad
+       x_A=\binom{-v_A}{1}\in K^{m+1}.
+\]
+Use the same convention for $v_T\in K^{2b}$.
+
+\begin{lemma}\label{lem:outer}
+Each test minor vanishes at $P$. Identify its differential with
+the matrix of coefficients on the entry variables. After division
+by its nonzero coefficient on the bottom right entry, the resulting
+matrix is
+\begin{equation}\label{eq:outer}
+ w_{A,\lambda}=
+       \begin{pmatrix}p_A\\p_T\\1\end{pmatrix}
+       \begin{pmatrix}-v_A^\tr&-v_T^\tr&1\end{pmatrix}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Deleting the last row and column of the chosen square submatrix
+leaves an invertible block diagonal matrix $H$ with two Vandermonde
+blocks. The column $(p_A^\tr,p_T^\tr,1)^\tr$ gives a relation on
+the rows. On the ordinary and auxiliary columns this follows by
+evaluation at the roots. On column $*$ it says
+\[
+     p_{A,a-1}+p_{T,b-1}+c
+           =-\sum_{i\in A}t_i-\sum_{j\in T}u_j+c=0 .
+\]
+Hence the submatrix has rank $s-1$.
+
+On the right, interpolation of $X^k$ at the $a$ knots of $A$
+and comparison of the coefficient of $X^{a-1}$ give
+\[
+        \sum_{i\in A}\frac{t_i^k}{P_A'(t_i)}
+               =\begin{cases}0&0\le k<a-1,\\1&k=a-1.\end{cases}
+\]
+Thus the proposed right vector, restricted to the chosen columns,
+annihilates the first $s-1$ rows. It annihilates the last as well
+by the row relation. Both kernel vectors have last entry one.
+The adjugate has columns in the right kernel and rows in the left
+kernel. Its bottom right entry is $\det H$. Transposing the
+adjugate gives the differential on the square submatrix. Extending
+by zeros on the omitted columns proves \eqref{eq:outer}.
+\end{proof}
+
+Retain the ordinary columns and $*$ in \eqref{eq:outer}. Taking
+the first $a$ rows and the last row, or taking the intervening
+$b$ rows, gives respectively
+\begin{equation}\label{eq:proj}
+          g_A=\binom{p_A}{1}x_A^\tr,\qquad
+          p_{T(A,\lambda)} x_A^\tr .
+\end{equation}
+The last row of $g_A$ gives $x_A^\tr$. Its support is $A\cup\{*\}$.
+For fixed $A$ the vectors $p_T$ distinguish all labels because
+the monic polynomials have different sets of roots. These are
+precisely the hypotheses on the projections in
+Proposition~\ref{prop:tag}.
+
+\subsection{One exchange at a time}
+
+Fix an $a$-set $I$. Take $I$ itself and all $a(m-a)$ sets
+$I-i+j$ with $i\in I$ and $j\notin I$. For each such pair,
+read column $j$ of $g_A$ as a polynomial in ascending powers
+of $X$ and evaluate at $t_i$. The answer is
+\[
+                            (x_A)_j P_A(t_i).
+\]
+In this neighbourhood it is nonzero exactly for $A=I-i+j$.
+Thus these linear functionals separate all exchanges, and $g_I$
+is nonzero by its last entry. The neighbourhood is independent.
+The exchange relation is symmetric, so Lemma~\ref{lem:reg}
+applies with $M_0=\binom ma$.
+
+\begin{proposition}\label{prop:dense}
+Suppose that the knots in \eqref{eq:balance} exist and that
+$Q\ge 2B^2+B$ for $B=d(m+2)$. If $K$ is large, or finite with
+\eqref{eq:q} for $M=Q\binom ma$, then
+\begin{equation}\label{eq:explicit}
+                 R_K(n,s)\ge
+                 \frac12\left(\frac{Q\binom ma}{d}\right)^d.
+\end{equation}
+\end{proposition}
+\begin{proof}
+There are at least $(\binom ma/d)^d$ independent families of
+cores. For each, Proposition~\ref{prop:tag} gives at least $Q^d/2$
+isolated choices. Rescaling individual differentials by nonzero
+scalars preserves isolation. All test index sets are different,
+and $M>d$ since a neighbourhood has size $d$ and $Q>1$.
+Lemma~\ref{lem:lift} now realizes every choice as the exact
+vanishing set on the list. These choices are recoverable from
+the bases of the matroid.
+\end{proof}
+
+\section{Recursive intersections in projective space}\label{sec:small}
+
+There is a different way of storing choices of nonbases when $s$
+is small. In rank three, take four disjoint sets of points in the
+projective plane. A line joining a point of the first set to a point
+of the second meets a line drawn from the third set to the fourth.
+If all these intersection points are distinct, a single new label
+can specify four old labels. What matters for recursion is that
+there may already be collinear triples \emph{within} any of the four
+sets. We can keep all those incidences.
+
+\begin{lemma}\label{lem:blocks}
+Let $s\ge 3$, $k=(s-1)^2$ and $n\ge(4k)^2$. Suppose that $k$
+blocks each contain $m$ distinct points of $\mathbb P^{s-1}(K)$,
+where $km\le n$. Arrange the blocks in an $(s-1)$ by $(s-1)$
+array. A transversal chooses one point in each block.
+If $K$ is infinite or has order at least $n^{3s^2}$, one can
+apply a projective linear transformation to each block so that
+the following hold simultaneously.
+\begin{enumerate}
+\item All the old points are distinct. In every transversal each
+row spans a hyperplane, and these $s-1$ hyperplanes intersect
+in a single point.
+\item The intersection points for the $m^k$ transversals are
+pairwise distinct and avoid all the old points.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Fix a nonzero representative of each old point and apply a matrix
+of indeterminates to each block, with independent variables for the
+different matrices. For a transversal $T$ take the vector of signed
+maximal minors of the $s-1$ representative columns in each row.
+These are its proposed hyperplane normals. Form the $(s-1)$ by
+$s$ matrix of normals and take its signed maximal minors to give
+a column $p(T)$ of degree $k$. When $p(T)\ne 0$ the row spans
+and their intersection have the required dimensions.
+
+We show that each required nonvanishing can be achieved separately
+over an infinite extension of $K$. The transformations preserve
+independence of any two distinct vectors of a block, and can take
+such an ordered pair to any ordered independent pair. For a fixed
+$T$, send its row $i$ to the vectors
+\[
+           e_j\quad (1\le j<s,\ j\ne i),\qquad
+           e_s-\sum_{\substack{1\le j<s\\j\ne i}} e_j .
+\]
+The $i$th row now spans $X_i=0$, and the hyperplanes intersect
+at $[e_s]$. The coordinates of $e_s$ in each displayed basis are
+all one. In particular, no proper subset of a row spans $e_s$.
+Since $s\ge 3$, none of the chosen points equals $[e_s]$. Any
+specified unchosen old point can be moved off $[e_s]$ while
+keeping the chosen point of its block fixed. Distinctness across
+blocks is likewise a nonempty open condition for each pair.
+
+For $T'\ne T$ fix one row in which they differ. Keep the above
+placement of $T$. In this row the common vectors, together with
+$e_s$, are independent. Choose the changed vectors of $T'$ one at
+a time to extend that independent set to a basis of $K^s$ over the
+extension field. At each step avoid also the line of the first choice
+in its block. These choices can be made by invertible matrices fixing
+the prescribed images in $T$. The new hyperplane misses $[e_s]$.
+Thus the determinant formed from the changed row of $T'$ and
+$p(T)$ is a nonzero polynomial. Requiring this for one differing
+row of each ordered pair separates all intersections. The use of a
+single changed row avoids any general-position assumption on three
+points of one block.
+
+For completeness, multiply the matrix determinants, one nonzero
+coordinate of each $p(T)$, a nonzero two-row minor for each pair of
+old points and for each old point paired with $p(T)$, and the above
+separating determinants. All factors are nonzero polynomials over
+$K$. There are at most
+\[
+            k + m^k + n^2 + n m^k + m^{2k}\le 5 n^{2k}
+\]
+factors of degree at most $2k$. The product has degree at most
+$10k n^{2k}<n^{3s^2}$. A nonzero polynomial over an infinite field,
+or of degree smaller than the order of a finite field, has a nonzero
+evaluation, by induction on the number of variables. This gives all
+the transformations over $K$ at once.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:small}]
+Write $A(n)$ for the number of simple labelled rank-$s$ matroids
+over the prescribed field, keeping $s$ fixed during the induction.
+For $s\le n<(4k)^2$ use $A(n)\ge 1$, for instance by distinct
+Vandermonde columns. For larger $n$ take
+$m=\lfloor n/(2k)\rfloor$. Then $m\ge n/(4k)\ge s$ and $m^k\ge2n$
+since $k\ge4$.
+
+Choose a simple represented matroid independently on each of the
+$k$ fixed blocks of $m$ labels. Apply Lemma~\ref{lem:blocks}.
+Place the remaining $n-km$ labelled points at distinct transversal
+intersections. All choices can be read from the final matroid.
+Restriction recovers the block matroids. To read a new point,
+test for each transversal whether adjoining it to each row gives
+a dependent $s$-set. Precisely one transversal passes all $s-1$
+tests. Consequently
+\begin{equation}\label{eq:rec}
+                 A(n)\ge A(m)^k(m^k/2)^{n-km}.
+\end{equation}
+Putting $c_k=\log(4k)$ and using $km\le n/2$, induction gives
+\begin{align*}
+ \log A(n)&\ge kn\log m-4k^2m c_k-(n-km)\\
+           &\ge kn\log n-3kn c_k-n
+            \ge kn(\log n-4c_k).
+\end{align*}
+The field size condition at $n$ implies the corresponding one at
+$m$. Proposition~\ref{prop:upper} gives the matching leading term
+and linear error for fixed $s$.
+\end{proof}
+
+\subsection*{Why rank two loses a logarithm}
+
+In rank two each hyperplane used in the construction is already
+a point. Instead, a rank-two matroid is specified by its loops and
+a partition of the remaining elements into at least two parallel
+classes. Over a field with at least $n$ elements all such partitions
+occur. Make the loops the block of an extra symbol, and let $B_j$
+denote a Bell number. Excluding zero or one remaining block gives
+\begin{equation}\label{eq:bell}
+ R_K(n,2)=B_{n+1}-2^n,\qquad
+ \log R_K(n,2)=n\log n-n\log\log n+O(n).
+\end{equation}
+For the lower estimate fix $\lfloor n/\log n\rfloor$ distinct
+class representatives and assign every other element to one of
+their classes. For the upper estimate, the exponential generating
+function of partitions is $\exp(\exp(t)-1)$, by expanding in the
+number of blocks. At $t=\ln n-\ln\ln n$ positivity gives
+$B_{n+1}\le (n+1)!\exp(\exp(t)-1)t^{-n-1}$, as required.
+The remaining ranks are elementary. Rank zero gives one matroid
+and rank one gives $2^n-1$, with dual counts at ranks $n,n-1$.
+
+\section{The estimates and the distribution of the rank}\label{sec:asymptotic}
+
+\begin{proof}[Proof of Theorem~\ref{th:rank}]
+Proposition~\ref{prop:upper} gives the upper bound. For the lower
+bound we first keep track of the cost of the auxiliary columns.
+Choose
+\[
+ h=\lceil\log(4n^6)\rceil,\quad Q=2^h,\quad
+ \ell=4\lceil\log n\rceil,\quad b=\ell+2h.
+\]
+Suppose $s\ge 2(b+1)$ and put $m=n-2b-1$, $a=s-b-1$. Then
+$1\le a<m$, $m-a=n-s-b$, and
+\begin{equation}\label{eq:cost}
+ D-d=bm+b^2-1,\qquad d=1+a(m-a).
+\end{equation}
+In particular $B=d(m+2)\le n^3$, so that $Q\ge 2B^2+B$.
+Lemma~\ref{lem:knots} supplies the knots. In the finite field case
+the list has $M=Q\binom ma\le N$ members since the tests use
+distinct column sets. With $j=s(n-s)$ we have
+$\Delta=s^d\le n^j$ and $M\le n^s$. Thus $q\ge n^{5j}$ gives
+\eqref{eq:q} for all sufficiently large $n$.
+
+Now compare the numbers of cores and column sets. With
+$(x)_i=x(x-1)\cdots(x-i+1)$,
+\[
+ \frac{\binom ma}{N}
+ =\frac{(s)_{b+1}(n-s)_b}{(n)_{2b+1}}
+ \ \ge\ \left(\frac{s}{2n}\right)^{b+1}4^{-b}.
+\]
+Thus a core costs $O(b\log(n/s))$ bits compared with an arbitrary
+$s$-set. Since $\log(d/n)\le\log n$, \eqref{eq:explicit} gives
+\begin{align*}
+ \log R_K(n,s)
+ &\ge d\big(L-O(\log n\log(n/s))\big)-1\\
+ &\ge DL-O(ns\log n\log(n/s)).
+\end{align*}
+For the last inequality we used \eqref{eq:cost} and the elementary
+bound $L\le s\log(\ee n/s)$. This proves \eqref{eq:dense} for a
+sufficiently large absolute $C_0$.
+
+For $s\ge(\log n)^2$ we have $D\ge sn/4$ and
+\[
+ L\ge s\log(n/s)-\log n \ge \tfrac12s\log(n/s)
+\]
+for large $n$. Hence the relative loss is $O(1/\log n)$.
+For $2\le s\le(\log n)^2$ the estimates
+$(n/s)^s\le N\le(\ee n/s)^s$ give
+\[
+ L=(s-1)\log n+O(s\log s),\qquad
+ DL=(s-1)^2n\log n+O(ns^2\log s).
+\]
+When $s\ge3$ apply Theorem~\ref{th:small}, observing that
+$5s(n-s)\ge3s^2$. It loses only $O(ns^2\log s)$ from the leading
+term in this range. For $s=2$ use \eqref{eq:bell}. This proves
+\eqref{eq:uniform} in all ranks under consideration.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:total}]
+Write $s_*=\lfloor n/2\rfloor$. At $s=s_*$ Stirling's formula gives
+\[
+ L=n-\tfrac32\log n+O(1),\qquad
+ D=\tfrac14 n^2+O(n).
+\]
+Both $D$ and $L$ are increasing for $2\le s\le s_*$.
+Use \eqref{eq:dense} at $s_*$ for the lower estimate and sum
+the upper estimates over the $n+1$ ranks. This adds at most
+$\log(n+1)$ to the largest logarithm.
+\end{proof}
+
+\begin{corollary}\label{cor:rank}
+For a uniformly chosen labelled representable matroid on $n$
+elements, the rank lies within $C_1\sqrt{n\log n}$ of $n/2$
+with probability tending to one, for some absolute $C_1$.
+This holds also for a uniform choice restricted to matroids
+representable over any one of the fields in Theorem~\ref{th:total}.
+\end{corollary}
+\begin{proof}
+Put $z=\abs{r-n/2}$. Proposition~\ref{prop:upper} and the elementary
+counts in ranks zero and one give
+\[
+ \log R(n,r)\le ns(n-s)+O(n^2)
+              = n^3/4-nz^2+O(n^2).
+\]
+For $C_1^2>C+1$, comparison with Theorem~\ref{th:total} makes even
+the sum of the indicated tails exponentially small as a fraction
+of the total.
+\end{proof}
+
+\subsection*{Requiring high connectivity}
+
+The construction with minors left many dependencies unspecified.
+One can nevertheless arrange high connectivity at little cost.
+For a matroid $H$ on $F$ with rank function $r_H$, put
+\[
+   \lambda_H(Y)=r_H(Y)+r_H(F\setminus Y)-r_H(F).
+\]
+
+\begin{corollary}\label{cor:connected}
+Let $K$ be as in Theorem~\ref{th:rank}, let $s$ tend to infinity,
+and let $u$ be a positive integer with $u=o(s)$. Among the matroids
+counted by $R_K(n,r)$ those satisfying
+\begin{equation}\label{eq:connected}
+   \lambda_H(Y)\ge\min\{u,\abs Y,\abs{F\setminus Y}\}
+        \qquad (Y\subseteq F)
+\end{equation}
+already give a logarithmic count of $(1+o(1))DL$.
+At the middle rank, with $u=\lceil\log n\rceil$, their logarithmic
+count is $n^3/4-\Theta(n^2\log n)$.
+\end{corollary}
+\begin{proof}
+Since $\lambda$ is invariant under duality, take $r=s$.
+Start with any $K$-representable matroid $G$ of rank $s-u$
+on $n-2u$ labels $E$. Add $u$ elements $X$ freely to its dual,
+dualize, and add $u$ elements $Z$ freely to the result. To add
+one element freely, choose a vector in the representing space
+outside every nonspanning subspace generated by old columns.
+This is possible since there are at most $2^n$ such subspaces,
+and the permitted finite fields have more than $2^n$ elements.
+A subset containing new elements acquires one unit of rank per
+new element up to the ambient rank.
+
+Write $F=E\sqcup X\sqcup Z$ and let $H$ be the result. For each
+$Y\subseteq F$,
+\begin{equation}\label{eq:free}
+ r_H(Y)=
+ \min\{s,\abs Y,r_G(Y\cap E)+u+\abs{Y\cap Z}\}.
+\end{equation}
+Indeed, write $A=Y\cap E$, $B=Y\cap X$. Before the second duality
+the rank of the complement of $A\cup B$ in $E\cup X$ is
+\[
+ \min\{n-s-u,\ \abs E-\abs A+r_G(A)-(s-u)+u-\abs B\},
+\]
+by the dual rank formula. Subtracting $n-s-u$ and adding
+$\abs A+\abs B$ gives $\min\{\abs A+\abs B,r_G(A)+u\}$.
+Adding $Z$ proves \eqref{eq:free}. This also proves that deleting
+$Z$ and contracting $X$ recovers $G$.
+
+If one side of a partition spans, the rank of the other is at least
+its size capped at $u$. If neither spans, \eqref{eq:free} gives
+$r_H(Y)\ge r_G(Y\cap E)+\abs{Y\setminus E}$ on both sides.
+The sum of the two old ranks is at least $s-u$ and there are
+$2u$ new elements. This proves \eqref{eq:connected}.
+
+With the new labels fixed the construction is injective after one
+choice of $H$ for each $G$. Replacing $n,s$ by $n-2u,s-u$ changes
+$D$ by $O(nu)$ and $L$ by $O(u\log(n/s))$, by the falling factorial
+estimate used above. Since $L$ has order $s\log(n/s)$ as $s$ grows,
+\eqref{eq:uniform} proves the first claim. For the second, use
+\eqref{eq:dense} on the smaller middle rank.
+\end{proof}
+
+\subsection*{Verification}
+
+The accompanying Lean files verify thirteen statements, including
+the normalized cofactor factorization from kernel data, the
+first variation of a determinant, independence from exchange
+pivots, the count from regular incidence, support encoding, label
+recovery, the counting inequalities for collisions, and the
+independence argument for support products. The hypotheses of
+these statements are given in the files. The construction of
+the matrix and the knots, the passage to rational points on a
+curve, the block construction and the asymptotic estimates are
+proved here in the text.
+
+Here is an exact check in the smallest example from the
+introduction. Use four ordinary knots, two labels per pair, and
+only the correction pairs needed in the given field. The program
+checks all $6\cdot 2^5$ choices of five pairs and their labels
+over each of $\Q$, $\F_{101}$, $\F_{32}$ and $\F_{27}$. In each
+case the five differentials are isolated, even with just the two
+projections in \eqref{eq:proj}.
+
+In these examples we can go further and give actual realizations
+over the four fields. Write the normalized cofactor matrix of test
+$i$ as $u_i v_i^\tr$ and the normalizing scalar as $a_i$.
+Multilinearity in the columns gives the exact identity
+\[
+        f_i(P+xy^\tr)=a_i(u_i^\tr x)(v_i^\tr y).
+\]
+The constant term is zero and terms involving two changed columns
+vanish by proportionality. The program partitions the five chosen
+tests into two sets. It makes $x$ annihilate the left factors in
+the first set and $y$ the right factors in the second, while
+keeping both pairings nonzero on all seven other tests. It then
+recomputes all twelve determinants of the resulting matrix.
+Thus all $768$ field and pattern pairs have witnesses. There is
+no assertion that rank-one changes work in the asymptotic regime.
+
+The program also computes a formal solution modulo $t^5$ for
+one pattern per field and checks the recovery of $256$ intersections
+from four blocks of four points in the rational projective plane.
+
+\section*{Acknowledgment}
+The author set the research objective and requested explicit proofs
+and reproducible checks. Astra, an AI assistant from OpenAI, selected
+the counting problem, developed the constructions and the arguments,
+reviewed the literature, wrote the manuscript and prepared the
+exact computations and partial Lean proofs.
+
+\begin{thebibliography}{10}
+\bibitem{alon}
+N. Alon,
+\href{https://doi.org/10.1112/S0025579300013875}{The number of polytopes,
+configurations and real matroids},
+\emph{Mathematika} \textbf{33} (1986), 62--71.
+
+\bibitem{gl}
+S. R. Ghorpade and G. Lachaud,
+\href{https://arxiv.org/abs/0808.2169}{Étale cohomology, Lefschetz
+theorems and number of points of singular varieties over finite fields},
+\emph{Mosc. Math. J.} \textbf{2} (2002), 589--631, with corrections
+in \textbf{9} (2009), 431--438.
+
+\bibitem{br}
+G. Lachaud and R. Rolland,
+\href{https://doi.org/10.1016/j.jpaa.2015.05.008}{On the number of points
+of algebraic sets over finite fields},
+\emph{J. Pure Appl. Algebra} \textbf{219} (2015), 5117--5136.
+
+\bibitem{post}
+P. Nelson,
+\href{https://matroidunion.org/?p=1986}{The number of representable
+matroids}, \emph{The Matroid Union}, 14 November 2016.
+
+\bibitem{nelson}
+P. Nelson,
+\href{https://doi.org/10.1112/blms.12141}{Almost all matroids are
+nonrepresentable},
+\emph{Bull. Lond. Math. Soc.} \textbf{50} (2018), 245--248.
+Numbering as in \href{https://arxiv.org/abs/1605.04288}{arXiv:1605.04288}.
+
+\bibitem{pop}
+F. Pop,
+\href{https://doi.org/10.4171/149-1/21}{Little survey on large
+fields --- old \& new}, in \emph{Valuation Theory in Interaction},
+EMS Ser. Congr. Rep., European Mathematical Society, 2014, 432--463.
+
+\bibitem{rbg}
+L. Rónyai, L. Babai and M. K. Ganapathy,
+\href{https://doi.org/10.1090/S0894-0347-01-00367-8}{On the number
+of zero-patterns of a sequence of polynomials},
+\emph{J. Amer. Math. Soc.} \textbf{14} (2001), 717--735.
+\end{thebibliography}
+\end{document}

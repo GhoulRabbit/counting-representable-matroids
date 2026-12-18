@@ -1,0 +1,28 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Mathlib pin in lakefile.toml. Fresh build with -DwarningAsError=true.
+Only the named mathematical statements below are checked.
+
+RankCount/Cofactors.lean  SHA-256 ef685a34e4490822806ad21cd15d133b3125ce27a5871e8bb4875ee66fa44bd0
+RankCount/Swaps.lean  SHA-256 8b452e2e65c08cdc7d36f9d9de8297db27c2ede2f2c0a116976fbfd2d7488f91
+RankCount/Supports.lean  SHA-256 1f0e854ce53495e0c941288889fe0f0250c67ef107726b734a07559e799768b8
+RankCount/Labels.lean  SHA-256 b7dd3c451b9e4e4a991bc9226a4d26b00db2ab932257594b8f952e8fb9bf7e52
+RankCount/Bounds.lean  SHA-256 c1db634750ddd788c7327fd144011078ca5bcbc9e5c1fd35dd48f50bafa87b58
+RankCount/Union.lean  SHA-256 72025437b4415418a682783fb42a3b5b252b2c96562a30bcc0522952d710bc93
+RankCount.lean  SHA-256 55908c5dfd5e98050eba2c01368e920c29532e42623d47208740bb27455063be
+
+RankCount.outer_cofactor  [Classical.choice, Quot.sound, propext]
+RankCount.first_variation  [Classical.choice, Quot.sound, propext]
+RankCount.swap_pivots  [Classical.choice, Quot.sound, propext]
+RankCount.in_flat  [Classical.choice, Quot.sound, propext]
+RankCount.regular_bound  [Classical.choice, Quot.sound, propext]
+RankCount.zero_code  [Classical.choice, Quot.sound, propext]
+RankCount.distinct_supports  [Classical.choice, Quot.sound, propext]
+RankCount.decode  [Classical.choice, Quot.sound, propext]
+RankCount.collision_count  [Classical.choice, Quot.sound, propext]
+RankCount.many_clear  [Classical.choice, Quot.sound, propext]
+RankCount.sum_competitors  [Classical.choice, Quot.sound, propext]
+RankCount.assignments_left  [Classical.choice, Quot.sound, propext]
+RankCount.support_products  [Classical.choice, Quot.sound, propext]
+
+6 proof modules, one aggregate import, 13 theorems.
+Exit status 0.

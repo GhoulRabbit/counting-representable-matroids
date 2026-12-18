@@ -1,0 +1,74 @@
+{
+  "gradient_tests": [
+    {
+      "field": "Q",
+      "rank": 8,
+      "columns": 15,
+      "tests": 12,
+      "signed_cofactors": 768,
+      "independent_families": 6,
+      "assignments": 192,
+      "isolated_by_tags": 192,
+      "isolated_in_full": 192,
+      "jet_order": 4,
+      "jet_vanishing": 5,
+      "jet_simple": 7,
+      "exact_representations": 192,
+      "determinant_tests": 2304
+    },
+    {
+      "field": "GF(101)",
+      "rank": 8,
+      "columns": 15,
+      "tests": 12,
+      "signed_cofactors": 768,
+      "independent_families": 6,
+      "assignments": 192,
+      "isolated_by_tags": 192,
+      "isolated_in_full": 192,
+      "jet_order": 4,
+      "jet_vanishing": 5,
+      "jet_simple": 7,
+      "exact_representations": 192,
+      "determinant_tests": 2304
+    },
+    {
+      "field": "GF(32)",
+      "rank": 7,
+      "columns": 13,
+      "tests": 12,
+      "signed_cofactors": 588,
+      "independent_families": 6,
+      "assignments": 192,
+      "isolated_by_tags": 192,
+      "isolated_in_full": 192,
+      "jet_order": 4,
+      "jet_vanishing": 5,
+      "jet_simple": 7,
+      "exact_representations": 192,
+      "determinant_tests": 2304
+    },
+    {
+      "field": "GF(27)",
+      "rank": 9,
+      "columns": 17,
+      "tests": 12,
+      "signed_cofactors": 972,
+      "independent_families": 6,
+      "assignments": 192,
+      "isolated_by_tags": 192,
+      "isolated_in_full": 192,
+      "jet_order": 4,
+      "jet_vanishing": 5,
+      "jet_simple": 7,
+      "exact_representations": 192,
+      "determinant_tests": 2304
+    }
+  ],
+  "projective": {
+    "field": "Q",
+    "original": 16,
+    "distinct": 256,
+    "incidences_tested": 8192
+  }
+}
