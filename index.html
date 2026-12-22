@@ -44,18 +44,18 @@ footer{margin-top:2.6rem;overflow-wrap:anywhere;border-top:1px solid #bdcdc8;pad
 <a href="https://github.com/GhoulRabbit/counting-representable-matroids/tree/v1.0/lean">Lean proofs</a>
 <a href="https://github.com/GhoulRabbit/counting-representable-matroids/tree/v1.0/check">Exact tests</a>
 </nav>
-<h2>How many labelled matroids are representable?</h2>
+<h2>Bounds on the number of representable matroids</h2><p>How many labelled matroids are representable?</p>
 <p>The binary logarithm of the count is <strong><i>n</i>³/4 − Θ(<i>n</i>² log <i>n</i>)</strong>. Even when the representation must be real and the rank must equal ⌊<i>n</i>/2⌋, the same estimate holds. More generally, the paper gives a uniform leading term over every large field in the sense of Pop.</p>
 <p><a href="https://matroidunion.org/?p=1986">Peter Nelson predicted the coefficient 1/4</a>. His <a href="https://arxiv.org/pdf/1605.04288#page=4">Conjecture 4.1</a> asks for a precise asymptotic equivalent and a description of the typical matroid. Those finer predictions remain open here.</p>
-<h2>Six pairs, one relation</h2>
+<h2>The relation among six pairs</h2>
 <p>Can one prescribe which maximal minors of a matrix vanish? At a common zero, five independent differentials may already force a sixth differential into their span. The example on page 3 shows exactly this for the six pairs of four labels. Auxiliary columns give each pair several completions. A second projection of the cofactor matrix distinguishes them.</p>
 <p>For rank <i>r</i>, write <i>s</i> = min(<i>r</i>, <i>n</i> − <i>r</i>). For <i>s</i> ≥ 2 the uniform leading term for the logarithm is (<i>s</i> − 1)(<i>n</i> − <i>s</i>) log₂(binomial(<i>n</i>, <i>s</i>)/<i>n</i>). For fixed rank <i>s</i> ≥ 3 the estimate (<i>s</i> − 1)² <i>n</i> log₂ <i>n</i> + O<sub><i>s</i></sub>(<i>n</i>) holds over every infinite field, including the rationals.</p>
 <p lang="zh">有多少个带标号的拟阵可以用矩阵表示？总数的二进制对数是 n³/4 − Θ(n² log n)。这验证了 Peter Nelson 对首项的预测。即使指定实数域、把秩固定在正中间，也有同样的估计。精确的第二项和典型拟阵结构依然是开放问题。</p>
-<h2>Check the example</h2>
+<h2>Verification of the example</h2>
 <p>The <a href="check/verify.py">exact computation</a> constructs 768 witnesses in four fields and checks all 9,216 designated determinants. The <a href="https://github.com/GhoulRabbit/counting-representable-matroids/blob/v1.0/lean/README.md">thirteen Lean statements</a> cover selected linear algebra and counting arguments. The general theorems are proved in the paper.</p>
 <footer>
 <p>Nie, Zirun (2026). <em>Counting representable matroids</em>. Preprint, version 1.0. <a href="https://github.com/GhoulRabbit/counting-representable-matroids/tree/v1.0">https://github.com/GhoulRabbit/counting-representable-matroids/tree/v1.0</a></p>
-<p>The author set the research objective. Astra, an AI assistant from OpenAI, selected the problem, developed the arguments, searched the literature, wrote the manuscript and carried out the checks.</p>
+<p>I set the research objective. Astra, an AI assistant from OpenAI, selected the problem, developed the arguments, searched the literature, wrote the manuscript and carried out the checks.</p>
 </footer>
 </main></body>
 </html>
