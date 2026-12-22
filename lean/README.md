@@ -15,7 +15,7 @@ lake env python -B verify.py --report rerun.txt
 
 [verify.py](verify.py) copies the proof sources to a fresh directory, takes Mathlib and its dependencies from the Lean search path, rebuilds with warnings treated as errors and inspects the axioms of every named theorem. The [included log](verification.txt) gives the compiler version, source hashes and axiom lists. An independent build from a different checkout may have a different version header.
 
-## What is proved
+## Formal statements and hypotheses
 
 * [Cofactors](RankCount/Cofactors.lean). Given a singular square matrix and the two normalized descriptions of its kernels, `outer_cofactor` identifies every adjugate entry. The statement `first_variation` factors the sum of the determinants with one column replaced. Interpolation supplies the kernel hypotheses in Lemma 5.2 of the paper.
 * [Swaps](RankCount/Swaps.lean). The theorem `swap_pivots` deduces linear independence given separating functionals and a nonzero center. Theorems `in_flat` and `regular_bound` bound the number of vectors in a subspace from the independence and incidence hypotheses of Lemma 4.2. The paper exhibits the functionals and multiplies the resulting extension counts.
