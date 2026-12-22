@@ -55,7 +55,7 @@ In fixed rank $s\ge 3$ a recursive construction gives the sharper
 estimate $(s-1)^2 n\log_2 n+O_s(n)$ for the logarithm over every
 infinite field.
 
-\section{How many choices of nonbases?}\label{sec:main}
+\section{Enumeration of representable matroids by nonbases}\label{sec:main}
 
 A rank-$r$ matrix with $n$ labelled columns defines a matroid on
 $[n]=\{1,\ldots,n\}$ by recording which $r$-sets of columns are
@@ -587,7 +587,7 @@ the monic polynomials have different sets of roots. These are
 precisely the hypotheses on the projections in
 Proposition~\ref{prop:tag}.
 
-\subsection{One exchange at a time}
+\subsection{Single-element exchanges}
 
 Fix an $a$-set $I$. Take $I$ itself and all $a(m-a)$ sets
 $I-i+j$ with $i\in I$ and $j\notin I$. For each such pair,
@@ -735,7 +735,7 @@ $m$. Proposition~\ref{prop:upper} gives the matching leading term
 and linear error for fixed $s$.
 \end{proof}
 
-\subsection*{Why rank two loses a logarithm}
+\subsection*{Logarithmic loss at rank two}
 
 In rank two each hyperplane used in the construction is already
 a point. Instead, a rank-two matroid is specified by its loops and
@@ -949,11 +949,7 @@ one pattern per field and checks the recovery of $256$ intersections
 from four blocks of four points in the rational projective plane.
 
 \section*{Acknowledgment}
-The author set the research objective and requested explicit proofs
-and reproducible checks. Astra, an AI assistant from OpenAI, selected
-the counting problem, developed the constructions and the arguments,
-reviewed the literature, wrote the manuscript and prepared the
-exact computations and partial Lean proofs.
+I set the research objective and requested explicit proofs and reproducible checks. Astra, an AI assistant from OpenAI, selected the counting problem, developed the constructions and the arguments, reviewed the literature, wrote the manuscript and prepared the exact computations and partial Lean proofs.
 
 \begin{thebibliography}{10}
 \bibitem{alon}
