@@ -21,8 +21,8 @@ theorem zero_code (f : J → Module.Dual K V) (x : V) :
   let P := {j : J // f j x = 0}
   let ev : P → Module.Dual K V := fun j => f j.val
   obtain ⟨B,r,_,sp,li⟩ := exists_linearIndependent' K ev
-  letI : Finite B := li.finite
-  letI : Fintype B := Fintype.ofFinite B
+  let : Finite B := li.finite
+  let : Fintype B := Fintype.ofFinite B
   have dim : Fintype.card B ≤ Module.finrank K V := by
     have d := li.fintype_card_le_finrank
     rwa [Subspace.dual_finrank_eq] at d
@@ -41,7 +41,7 @@ theorem zero_code (f : J → Module.Dual K V) (x : V) :
       change f (r b).val y = 0
       apply hit i
       have ht : i.val < Fintype.card B := n.isLt
-      simp only [code,dif_pos ht]
+      simp only [code,dite_eq_left ht]
       have idn : (⟨i.val,ht⟩ : Fin (Fintype.card B)) = Fintype.equivFin B b := rfl
       rw [idn, Equiv.symm_apply_apply]
     have mem : f j ∈ span K (Set.range ev) :=

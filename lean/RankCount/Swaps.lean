@@ -70,7 +70,7 @@ theorem regular_bound [Fintype I] [DecidableEq I] (B : I → Finset I)
     S.card * d ≤ Fintype.card I * u := by
   calc
     S.card * d = ∑ i ∈ S, ∑ j : I, if j ∈ B i then 1 else (0:ℕ) := by
-      simp [sum_boole,hd]
+      simp [hd]
     _ = ∑ j : I, ∑ i ∈ S, if j ∈ B i then 1 else (0:ℕ) := sum_comm
     _ ≤ ∑ _ : I, u := by
       apply sum_le_sum

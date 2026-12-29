@@ -5,6 +5,8 @@ Preprint 1.0 · 18 December 2026
 
 [Paper](paper.pdf) · [LaTeX](paper.tex) · [Preprint page](https://ghoulrabbit.github.io/counting-representable-matroids/) · [Cite this version](https://github.com/GhoulRabbit/counting-representable-matroids/tree/v1.0) · [Lean statements](lean/README.md) · [Exact tests](check/verify.py)
 
+**Lean 4.37.1.** [`lean-v4.37.1`](https://github.com/GhoulRabbit/counting-representable-matroids/tree/lean-v4.37.1) fixes the proof files and toolchain for this check. See [build instructions](lean/README.md) and the [Lean 4.19.0 snapshot](https://github.com/GhoulRabbit/counting-representable-matroids/tree/e17b4726bdb458de905e0fe2f70d5f64f8dda79d). The manuscript remains at version 1.0. Its statements and the scope of the formalization are unchanged.
+
 ## Bounds on the number of representable matroids
 
 How many labelled matroids are representable?

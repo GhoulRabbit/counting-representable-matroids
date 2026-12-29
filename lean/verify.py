@@ -17,7 +17,7 @@ def verify():
     mods=[root/'RankCount'/(n+'.lean') for n in ('Cofactors','Swaps','Supports','Labels','Bounds','Union')]+[root/'RankCount.lean']
     exe=shutil.which(opts.lean) or opts.lean
     version=subprocess.check_output([exe,'--version'],cwd=root,text=True).strip()
-    if 'version 4.19.0,' not in version:raise ValueError(version)
+    if 'version 4.37.1,' not in version:raise ValueError(version)
     libs=[Path(p).resolve() for p in os.getenv('LEAN_PATH','').split(os.pathsep) if p]
     libs=[p for p in libs if p!=root and not p.is_relative_to(root/'.lake'/'build') and not (p/'RankCount.olean').exists() and not (p/'RankCount'/'Cofactors.olean').exists()]
     if not any((p/'Mathlib').is_dir() for p in libs):raise RuntimeError('Use lake env, or provide the pinned mathlib and dependency object directories via LEAN_PATH.')

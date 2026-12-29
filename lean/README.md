@@ -2,18 +2,19 @@
 
 [Counting representable matroids](../paper.pdf), version 1.0. There are six proof modules and one aggregate import.
 
-## Build
+## Lean 4.37.1
 
-With Lean 4.19.0, Lake and Python 3.11 or later, run these commands in this directory. The Mathlib commit is fixed in [lakefile.toml](lakefile.toml).
+A fresh build of all seven files with warnings treated as errors succeeded. The [verification record](verification.txt) lists the source hashes and the axiom dependencies of 13 named statements. All 13 axiom sets match the [Lean 4.19.0 record](https://github.com/GhoulRabbit/counting-representable-matroids/blob/e17b4726bdb458de905e0fe2f70d5f64f8dda79d/lean/verification.txt). The changes in Supports and Swaps adapt local instances and simplification steps. The theorem statements are unchanged.
+
+With Elan, Git and Python 3.11 or later installed, run the following from this directory.
 
 ```sh
 lake update
 lake exe cache get
-lake build
 lake env python -B verify.py --report rerun.txt
 ```
 
-[verify.py](verify.py) copies the proof sources to a fresh directory, takes Mathlib and its dependencies from the Lean search path, rebuilds with warnings treated as errors and inspects the axioms of every named theorem. The [included log](verification.txt) gives the compiler version, source hashes and axiom lists. An independent build from a different checkout may have a different version header.
+The [toolchain](lean-toolchain) and [Lake configuration](lakefile.toml) pin Lean and mathlib. The recorded run used the compiler directly and a separate axiom query. The [Python script](verify.py) reproduces those checks in a temporary directory. Compare the seven hashes and 13 axiom sets. The order and formatting of the reports may differ.
 
 ## Formal statements and hypotheses
 
